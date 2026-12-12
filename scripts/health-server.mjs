@@ -20,6 +20,9 @@ const server = createServer((req, res) => {
   res.end(JSON.stringify({ error: 'Not found' }));
 });
 
-server.listen(3000, '127.0.0.1', () => {
-  console.log('Health test server running on port 3000');
+const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || '0.0.0.0';
+
+server.listen(port, host, () => {
+  console.log(`Health service listening on ${host}:${port}`);
 });
